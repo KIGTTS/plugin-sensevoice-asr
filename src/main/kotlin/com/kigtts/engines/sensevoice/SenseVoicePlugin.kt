@@ -10,7 +10,7 @@ import org.json.JSONObject
 
 class SenseVoicePlugin : KigPlugin {
     override val descriptor = PluginDescriptor("engine.sensevoice", "SenseVoice 语音识别",
-        "将录音转为文字，也可在连续聆听时逐句显示字幕", version = "0.8.5", license = "GPL-3.0-only")
+        "将录音转为文字，也可在连续聆听时逐句显示字幕", version = "1.0.0", license = "GPL-3.0-only")
     override val localization = PluginLocalization("zh-CN", listOf("zh-CN", "zh-CN-x-casual", "en", "ko", "ja"))
     private var strings = PluginStrings(emptyMap())
     private lateinit var environment: PluginEnvironment
