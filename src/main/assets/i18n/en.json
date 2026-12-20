@@ -16,7 +16,7 @@
   "model.import_zip": "Import a model ZIP",
   "model.zip_description": "Includes the ONNX model and tokens.txt",
   "model.import_files": "Import model files",
-  "model.download": "Download a recognition pack",
+  "model.download": "Download ZIP from URL",
   "model.download_description": "Use an HTTPS address and a checksum",
   "diagnostics.check": "Check the recognition engine",
   "diagnostics.ready": "The recognition engine is ready",
@@ -28,8 +28,14 @@
   "download.invalid_model": "Invalid model ZIP. Check the checksum and archive contents.",
   "download.failed": "Could not download or install the model. Check your connection and storage.",
   "action.unknown": "Unknown SenseVoice action",
-  "error.model_missing": "Import a SenseVoice model in the plugin settings",
+  "error.model_missing": "Download or import a model in SenseVoice settings",
   "error.batch_length": "Recordings can be up to {seconds} seconds long",
   "error.initialization": "Could not initialize the SenseVoice model",
-  "error.audio_format": "SenseVoice requires 16 kHz mono PCM16"
+  "error.audio_format": "SenseVoice requires 16 kHz mono PCM16",
+  "official.title": "Download recognition model",
+  "official.description": "Official SenseVoiceSmall on ModelScope · About 241 MB",
+  "official.downloading": "Downloading and checking the model…",
+  "official.stop": "Stop listening or voice input first",
+  "official.ready": "Official model installed. Offline recognition is ready.",
+  "official.invalid": "Model verification or compatibility check failed. Your previous model is unchanged."
 }

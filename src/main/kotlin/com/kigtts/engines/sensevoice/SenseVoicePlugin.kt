@@ -5,13 +5,18 @@ import com.kigtts.plugin.api.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
 import java.net.URI
 import org.json.JSONObject
 
 class SenseVoicePlugin : KigPlugin {
     override val descriptor = PluginDescriptor("engine.sensevoice", "SenseVoice 语音识别",
-        "将录音转为文字，也可在连续聆听时逐句显示字幕", version = "1.0.0", license = "GPL-3.0-only")
-    override val localization = PluginLocalization("zh-CN", listOf("zh-CN", "zh-CN-x-casual", "en", "ko", "ja"))
+        "将录音转为文字，也可在连续聆听时逐句显示字幕", version = "1.0.1", license = "GPL-3.0-only")
+    override val localization = PluginLocalization("zh-CN", listOf("zh-CN", "zh-CN-x-casual", "zh-TW", "en", "ko", "ja"))
+    private val download = Mutex()
+    override val uiChanges = MutableStateFlow(0L)
     private var strings = PluginStrings(emptyMap())
     private lateinit var environment: PluginEnvironment
     private lateinit var engine: SenseVoiceEngine
@@ -22,7 +27,7 @@ class SenseVoicePlugin : KigPlugin {
         strings = PluginStrings.fromAssets(environment.assets)
         val config = environment.storage.file("config/settings.json")
         if (config.exists()) language = runCatching { JSONObject(config.readText()).optString("language", "auto") }.getOrDefault("auto")
-        engine = SenseVoiceEngine(environment.storage.models, { language }) { key, args ->
+        engine = SenseVoiceEngine(environment.storage, { language }) { key, args ->
             strings.text(key, environment.locale, args)
         }
     }
@@ -32,14 +37,42 @@ class SenseVoicePlugin : KigPlugin {
         DrawerEntry("settings", strings.text("settings.title", context.locale), "settings", PluginIcon.MIC, settingsPage = true)))
 
     override fun page(pageId: String, context: PluginContext) =
-        senseVoicePage(pageId, engine.info.availability == EngineAvailability.READY, language) { strings.text(it, context.locale) }
+        senseVoicePage(pageId, engine.info.availability == EngineAvailability.READY, language, download.isLocked) {
+            strings.text(it, context.locale)
+        }
 
     override suspend fun execute(actionId: String, context: PluginContext): PluginOutcome {
         fun text(key: String) = strings.text(key, context.locale)
+        if (download.isLocked && actionId in setOf("import-zip", "import-file", "download", "download-start", "download-official"))
+            return PluginOutcome.Message(text("official.downloading"))
         return when (actionId) {
             "import-zip" -> PluginOutcome.ImportResource(text("model.import_zip"), "models", "imported", zip = true)
             "import-file" -> PluginOutcome.ImportResource(text("model.import_files"), "models", "imported")
-            "imported" -> PluginOutcome.RefreshUi
+            "imported" -> {
+                OfficialModel.preferImported(environment.storage)
+                PluginOutcome.RefreshUi
+            }
+            "download-official" -> withContext(Dispatchers.IO) {
+                if (context.listening || context.voiceInputActive || context.continuousRecognition)
+                    return@withContext PluginOutcome.Message(text("official.stop"))
+                if (!download.tryLock()) return@withContext PluginOutcome.Message(text("official.downloading"))
+                uiChanges.update { it + 1 }
+                try {
+                    OfficialModel.install(environment, engine::installOfficial)
+                    PluginOutcome.Message(text("official.ready"))
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: IllegalArgumentException) {
+                    PluginOutcome.Message(text("official.invalid"))
+                } catch (_: LinkageError) {
+                    PluginOutcome.Message(text("diagnostics.unavailable"))
+                } catch (_: Exception) {
+                    PluginOutcome.Message(text("download.failed"))
+                } finally {
+                    download.unlock()
+                    uiChanges.update { it + 1 }
+                }
+            }
             "verify-runtime" -> {
                 try {
                     Class.forName("com.k2fsa.sherpa.onnx.OfflineRecognizer", true, javaClass.classLoader)
@@ -68,6 +101,7 @@ class SenseVoicePlugin : KigPlugin {
                     val url = environment.storage.file("config/download-url.txt").readText()
                     val archive = environment.download(url, "downloads/model.zip", hash)
                     ModelArchive.install(archive, environment.storage)
+                    OfficialModel.preferImported(environment.storage)
                     PluginOutcome.RefreshUi
                 } catch (cancelled: CancellationException) {
                     throw cancelled

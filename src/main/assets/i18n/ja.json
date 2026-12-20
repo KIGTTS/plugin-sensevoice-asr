@@ -16,7 +16,7 @@
   "model.import_zip": "モデル ZIP をインポート",
   "model.zip_description": "ONNX モデルと tokens.txt が必要",
   "model.import_files": "モデルファイルをインポート",
-  "model.download": "認識パックをダウンロード",
+  "model.download": "URL から ZIP をダウンロード",
   "model.download_description": "HTTPS アドレスとチェックサムを使用",
   "diagnostics.check": "音声認識エンジンを確認",
   "diagnostics.ready": "音声認識エンジンの準備ができました",
@@ -28,8 +28,14 @@
   "download.invalid_model": "モデル ZIP が無効です。チェックサムとアーカイブの内容を確認してください。",
   "download.failed": "モデルをダウンロードまたはインストールできませんでした。接続と空き容量を確認してください。",
   "action.unknown": "不明な SenseVoice 操作です",
-  "error.model_missing": "プラグイン設定で SenseVoice モデルをインポートしてください",
+  "error.model_missing": "SenseVoice 設定で認識モデルをダウンロードまたはインポートしてください",
   "error.batch_length": "録音の上限は {seconds} 秒です",
   "error.initialization": "SenseVoice モデルを初期化できませんでした",
-  "error.audio_format": "SenseVoice には 16 kHz モノラル PCM16 が必要です"
+  "error.audio_format": "SenseVoice には 16 kHz モノラル PCM16 が必要です",
+  "official.title": "認識モデルをダウンロード",
+  "official.description": "ModelScope 公式配布版 · SenseVoiceSmall · 約 241 MB",
+  "official.downloading": "認識モデルをダウンロードして確認しています…",
+  "official.stop": "先に聞き取りや音声入力を停止してください",
+  "official.ready": "公式モデルをインストールしました。オフラインで認識できます",
+  "official.invalid": "モデルの検証に失敗したか、形式が未対応です。元のモデルは保持されます"
 }

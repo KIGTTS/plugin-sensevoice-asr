@@ -16,7 +16,7 @@
   "model.import_zip": "모델 ZIP 가져오기",
   "model.zip_description": "ONNX 모델 및 tokens.txt 포함",
   "model.import_files": "모델 파일 가져오기",
-  "model.download": "음성 인식 팩 다운로드",
+  "model.download": "URL에서 ZIP 다운로드",
   "model.download_description": "HTTPS 주소와 체크섬 사용",
   "diagnostics.check": "음성 인식 엔진 확인",
   "diagnostics.ready": "음성 인식 엔진이 준비됐습니다",
@@ -28,8 +28,14 @@
   "download.invalid_model": "모델 ZIP이 올바르지 않습니다. 체크섬과 압축 파일 내용을 확인하세요.",
   "download.failed": "모델을 다운로드하거나 설치하지 못했습니다. 연결과 저장 공간을 확인하세요.",
   "action.unknown": "알 수 없는 SenseVoice 작업입니다",
-  "error.model_missing": "플러그인 설정에서 SenseVoice 모델을 가져오세요",
+  "error.model_missing": "SenseVoice 설정에서 인식 모델을 다운로드하거나 가져오세요",
   "error.batch_length": "녹음은 최대 {seconds}초까지 인식할 수 있습니다",
   "error.initialization": "SenseVoice 모델을 초기화하지 못했습니다",
-  "error.audio_format": "SenseVoice에는 16 kHz 모노 PCM16이 필요합니다"
+  "error.audio_format": "SenseVoice에는 16 kHz 모노 PCM16이 필요합니다",
+  "official.title": "인식 모델 다운로드",
+  "official.description": "ModelScope 공식 배포판 · SenseVoiceSmall · 약 241 MB",
+  "official.downloading": "인식 모델을 다운로드하고 확인하는 중…",
+  "official.stop": "먼저 듣기 또는 음성 입력을 중지하세요",
+  "official.ready": "공식 모델을 설치했습니다. 오프라인으로 인식할 수 있습니다.",
+  "official.invalid": "모델 검증에 실패했거나 지원하지 않는 형식입니다. 기존 모델은 유지됩니다."
 }

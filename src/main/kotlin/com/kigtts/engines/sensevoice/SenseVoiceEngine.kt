@@ -13,11 +13,19 @@ import java.nio.ByteOrder
 
 /** Offline configuration ported from KIGTTS AsrEngine; endpointing belongs entirely to this plugin. */
 internal class SenseVoiceEngine(
-    private val modelDirectory: File,
+    private val storage: PluginStorage,
     private val language: () -> String,
     private val text: (String, Map<String, String>) -> String,
 ) : ControlledAsrEngine {
     private var managed = false
+    private val modelDirectory get() = OfficialModel.active(storage)
+    suspend fun installOfficial(ready: File) = session.withLock {
+        val resources = requireNotNull(ModelFiles.find(ready))
+        release()
+        createRecognizer(resources).release()
+        currentCoroutineContext().ensureActive()
+        OfficialModel.activate(storage, ready)
+    }
     private var cached: OfflineRecognizer? = null
     private var resourceKey: String? = null
     override suspend fun control(command: AsrControl): Boolean = withContext(Dispatchers.IO) {
@@ -73,6 +81,9 @@ internal class SenseVoiceEngine(
     private fun createRecognizer(): OfflineRecognizer {
         val resources = ModelFiles.find(modelDirectory)
             ?: throw EngineException(EngineError.NOT_CONFIGURED, text("error.model_missing", emptyMap()))
+        return createRecognizer(resources)
+    }
+    private fun createRecognizer(resources: ModelFiles): OfflineRecognizer {
         val feature = FeatureConfig(sampleRate = 16_000, featureDim = 80, dither = 0f)
         val model = OfflineModelConfig(senseVoice = OfflineSenseVoiceModelConfig(
             model = resources.model.absolutePath, language = language(), useInverseTextNormalization = true),

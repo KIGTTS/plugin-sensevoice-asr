@@ -16,7 +16,7 @@
   "model.import_zip": "匯入模型 ZIP",
   "model.zip_description": "包含 ONNX 模型和 tokens.txt",
   "model.import_files": "匯入模型檔案",
-  "model.download": "下載辨識套件",
+  "model.download": "從網址下載 ZIP",
   "model.download_description": "使用 HTTPS 位址與驗證值",
   "diagnostics.check": "檢查辨識引擎",
   "diagnostics.ready": "辨識引擎已就緒",
@@ -28,8 +28,14 @@
   "download.invalid_model": "模型 ZIP 無效，請核對驗證值和檔案內容",
   "download.failed": "無法下載或安裝模型，請檢查連線和儲存空間",
   "action.unknown": "未知 SenseVoice 操作",
-  "error.model_missing": "請先在外掛設定匯入 SenseVoice 模型",
+  "error.model_missing": "請在 SenseVoice 設定中下載或匯入辨識模型",
   "error.batch_length": "完整錄音最多 {seconds} 秒",
   "error.initialization": "SenseVoice 模型初始化失敗",
-  "error.audio_format": "SenseVoice 需要 16 kHz 單聲道 PCM16"
+  "error.audio_format": "SenseVoice 需要 16 kHz 單聲道 PCM16",
+  "official.title": "下載辨識模型",
+  "official.description": "魔搭官方來源 · SenseVoiceSmall · 約 241 MB",
+  "official.downloading": "正在下載並檢查辨識模型…",
+  "official.stop": "請先停止聆聽或語音輸入",
+  "official.ready": "官方模型已安裝，可以離線辨識了",
+  "official.invalid": "模型驗證失敗或格式不相容，已保留原模型"
 }

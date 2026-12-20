@@ -16,7 +16,9 @@ class SenseVoicePagesTest {
         val groups = page.blocks.filterIsInstance<PageBlock.Group>()
         assertEquals(listOf("识别设置", "识别资源", "检查"), groups.map { it.title })
         val inputs = groups.flatMap { it.children }.filterIsInstance<PageBlock.Input>()
-        assertEquals(setOf("language", "import-zip", "import-file", "download", "verify-runtime"), inputs.map { it.actionId }.toSet())
+        assertEquals(setOf("language", "download-official", "import-zip", "import-file", "download", "verify-runtime"), inputs.map { it.actionId }.toSet())
+        assertEquals("下载识别模型", inputs[1].title)
+        assertTrue(inputs[1].value.contains("SenseVoiceSmall"))
         assertEquals("自动识别", inputs.first().value)
         assertFalse(page.blocks.any { it is PageBlock.Actions })
     }
